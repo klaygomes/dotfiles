@@ -1,0 +1,61 @@
+claude/skills/klay-learning-ladder/SKILL.md
+  s_97e7f2ad1a3c16::t_bab644bf3fdc43 3,61,63-70,88,102
+claude/skills/klay-learning-ladder/references/page.md
+  s_97e7f2ad1a3c16::t_a5d0688010c38f 26,40,42,67,69,71,78
+claude/skills/klay-learning-ladder/references/series.md
+  s_97e7f2ad1a3c16::t_253772fc190201 38
+claude/skills/klay-learning-ladder/references/tools.md
+  s_cb8ca733027661::t_e24b696e70cc4a 9
+claude/skills/klay-learning-ladder/references/verification.md
+  s_cb8ca733027661::t_030f73d12e63d6 26
+claude/skills/klay-learning-ladder/references/video.md
+  s_cb8ca733027661::t_efd7a66304d3d4 31,36,40,45,51-52,54
+claude/skills/klay-learning-ladder/references/writing.md
+  s_cb8ca733027661::t_e1acdfd03d27d4 21-23,64-65
+claude/skills/klay-learning-ladder/scripts/ensure.sh
+  s_cb8ca733027661::t_a43980c752bafb 11
+claude/skills/klay-learning-ladder/scripts/prose.py
+  s_5a8c580805e5f3::t_c19fed920dca94 1-111
+claude/skills/klay-learning-ladder/scripts/schedule.py
+  s_951d09b9ad3345::t_9cd710f33d6c4a 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d42729608ab1c1cf531f4a03304c39253f025224",
+  "prompts": {},
+  "sessions": {
+    "s_5a8c580805e5f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a30acb48c18e5f57f",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    },
+    "s_951d09b9ad3345": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abb85ee1b7c9ec587",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    },
+    "s_97e7f2ad1a3c16": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a44b0b52388ffc39f",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    },
+    "s_cb8ca733027661": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cbc1b77e-0aaf-440f-80ad-a9c3c501e287",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
