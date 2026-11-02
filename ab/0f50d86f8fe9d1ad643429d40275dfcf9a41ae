@@ -1,0 +1,14 @@
+claude/skills/klay-learning-ladder/references/page.md
+  h_10734bb5353887 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab0f50d86f8fe9d1ad643429d40275dfcf9a41ae",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
