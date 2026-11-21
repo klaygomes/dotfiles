@@ -25,7 +25,7 @@ def inline(text):
 
 
 def table(rows):
-    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    cells = [[c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", r.strip().strip("|"))] for r in rows]
     head, body = cells[0], [r for r in cells[2:]]
     th = "".join(f"<th scope=\"col\">{inline(c)}</th>" for c in head)
     tr = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
