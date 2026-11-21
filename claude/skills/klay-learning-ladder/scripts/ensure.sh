@@ -9,6 +9,9 @@ REPOS=(
   "iwrzwr-visual-archive https://github.com/kaganin/iwrzwr-visual-archive.git 794af320e89ebb1db545de5a977ad4cfda3628f0"
   "img2threejs https://github.com/img2threejs/img2threejs.git 3e7099e1b7fe93e187e06db4bdbe1e1906c21a28"
   "anatomy https://github.com/wheresryan22/anatomy.git 1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
+  "impeccable https://github.com/pbakaus/impeccable.git b49177d32788f2dc585c42831d845dacf1ebed2c"
+  "stack-diagram https://github.com/caru-ini/stack-diagram.git 5889b8e33b3bbf39713f98ab8fa1b930d183481a"
+  "threejs https://github.com/mrdoob/three.js.git 0245b6dad700ecc32f145dfa495c55e41fc75db7"
 )
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "missing dependency: $1 ($2)" >&2; exit 1; }; }

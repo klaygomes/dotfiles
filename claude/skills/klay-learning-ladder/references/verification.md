@@ -30,6 +30,11 @@ Use subagents with no context as judges, never yourself alone. Give each only th
 3. **Learner** on the local `3-page.html` before publishing, driven in a browser: lost, bored, broken.
 4. **Viewer** on the video's contact sheet and narration.
 
+5. **Book checkers** on the prose (stage 1 gate), one per section range of the source file.
+6. **Impeccable critique** when the user asks for one: two isolated agents (design review against `critique-rubric.md`; detector and browser evidence), synthesized into one report with the heuristic table and P0 to P3 issues, then targeted questions last.
+
+Each builder agent's claimed checks are rerun by the lead before a box in `TASKS.md` is ticked.
+
 Report every finding and what you did about it.
 
 ## Accessibility notes to deliver

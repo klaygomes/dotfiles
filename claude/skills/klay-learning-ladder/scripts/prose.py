@@ -10,18 +10,18 @@ MATH = re.compile(r"(\\\(.+?\\\)|\\\[.+?\\\])", re.S)
 
 
 def inline(text):
-    parts = MATH.split(text)
-    out = []
-    for i, part in enumerate(parts):
-        if i % 2:
-            out.append(part)
-            continue
-        part = html.escape(part, quote=False)
-        part = re.sub(r"`([^`]+)`", r"<code>\1</code>", part)
-        part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
-        part = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"<em>\1</em>", part)
-        out.append(part)
-    return "".join(out)
+    maths = []
+
+    def stash(m):
+        maths.append(m.group(0))
+        return f"\x00{len(maths) - 1}\x00"
+
+    part = MATH.sub(stash, text)
+    part = html.escape(part, quote=False)
+    part = re.sub(r"`([^`]+)`", r"<code>\1</code>", part)
+    part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
+    part = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"<em>\1</em>", part)
+    return re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m.group(1))], part)
 
 
 def table(rows):
@@ -42,7 +42,9 @@ def blocks(lines, slots):
             j = i + 1
             while not lines[j].startswith("```"):
                 j += 1
-            out.append('<pre class="code"><code>' + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>")
+            lang = re.sub(r"[^\w-]", "", line[3:].strip())
+            attr = f' data-lang="{lang}"' if lang else ""
+            out.append(f'<pre class="code"{attr}><code>' + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>")
             i = j + 1
         elif re.fullmatch(r"\[\[([\w:-]+)\]\]", line.strip()):
             name = line.strip()[2:-2]
@@ -92,6 +94,7 @@ def blocks(lines, slots):
             j = i
             while j < len(lines) and lines[j].strip() and not re.match(r"(```|\||>|\[\[|\\\[|\d+\. |- )", lines[j]):
                 j += 1
+            j = max(j, i + 1)
             out.append("<p>" + inline(" ".join(lines[i:j])) + "</p>")
             i = j
     return "\n".join(out)
