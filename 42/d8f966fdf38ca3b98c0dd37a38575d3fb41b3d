@@ -1,0 +1,14 @@
+claude/skills/klay-learning-ladder/scripts/prose.py
+  h_10734bb5353887 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42d8f966fdf38ca3b98c0dd37a38575d3fb41b3d",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
