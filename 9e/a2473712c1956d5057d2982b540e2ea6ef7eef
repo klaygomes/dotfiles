@@ -1,0 +1,82 @@
+claude/skills/klay-learning-ladder/SKILL.md
+  h_10734bb5353887 12,32-54,62,66-74,90,99-101,103,121,135
+claude/skills/klay-learning-ladder/assets/series/_kit/README.md
+  h_10734bb5353887 1-138
+claude/skills/klay-learning-ladder/assets/series/_kit/build-figures.mjs
+  h_10734bb5353887 1-72
+claude/skills/klay-learning-ladder/assets/series/_kit/check_prose.py
+  h_10734bb5353887 1-24
+claude/skills/klay-learning-ladder/assets/series/_kit/fig.css
+  h_10734bb5353887 1-106
+claude/skills/klay-learning-ladder/assets/series/_kit/fig.mjs
+  h_10734bb5353887 1-199
+claude/skills/klay-learning-ladder/assets/series/_kit/highlight.py
+  h_10734bb5353887 1-91
+claude/skills/klay-learning-ladder/assets/series/_kit/index.py
+  h_10734bb5353887 1-129
+claude/skills/klay-learning-ladder/assets/series/_kit/lab.js
+  h_10734bb5353887 1-165
+claude/skills/klay-learning-ladder/assets/series/_kit/load.py
+  h_10734bb5353887 1-26
+claude/skills/klay-learning-ladder/assets/series/_kit/page.css
+  h_10734bb5353887 1-51
+claude/skills/klay-learning-ladder/assets/series/_kit/page.js
+  h_10734bb5353887 1-53
+claude/skills/klay-learning-ladder/assets/series/_kit/page.py
+  h_10734bb5353887 1-209
+claude/skills/klay-learning-ladder/assets/series/_kit/read.py
+  h_10734bb5353887 1-119
+claude/skills/klay-learning-ladder/assets/series/_kit/split_apply.py
+  h_10734bb5353887 1-55
+claude/skills/klay-learning-ladder/assets/series/docs/bookcheck-brief.md
+  h_10734bb5353887 1-44
+claude/skills/klay-learning-ladder/assets/series/docs/design-tokens.md
+  h_10734bb5353887 1-42
+claude/skills/klay-learning-ladder/assets/series/docs/reviewer-brief.md
+  h_10734bb5353887 1-43
+claude/skills/klay-learning-ladder/assets/series/docs/split-brief.md
+  h_10734bb5353887 1-67
+claude/skills/klay-learning-ladder/assets/series/docs/writer-brief.md
+  h_10734bb5353887 1-22
+claude/skills/klay-learning-ladder/assets/series/katex/NOTICE
+  h_10734bb5353887 1
+claude/skills/klay-learning-ladder/assets/series/katex/katex.min.css
+  h_10734bb5353887 1
+claude/skills/klay-learning-ladder/assets/series/lesson.css
+  h_10734bb5353887 1-82
+claude/skills/klay-learning-ladder/assets/series/tokens.css
+  h_10734bb5353887 1-136
+claude/skills/klay-learning-ladder/references/page.md
+  h_10734bb5353887 3,9,12,16-27,34,54-59,69-71,74-75,86,97-100
+claude/skills/klay-learning-ladder/references/series.md
+  h_10734bb5353887 14-15,32-37
+claude/skills/klay-learning-ladder/references/tools.md
+  h_10734bb5353887 11-13
+claude/skills/klay-learning-ladder/references/verification.md
+  h_10734bb5353887 33-37
+claude/skills/klay-learning-ladder/references/writing.md
+  h_10734bb5353887 23-42,83,85-87
+claude/skills/klay-learning-ladder/scripts/ensure.sh
+  h_10734bb5353887 12-14
+claude/skills/klay-learning-ladder/scripts/fit.mjs
+  h_10734bb5353887 1-58
+claude/skills/klay-learning-ladder/scripts/math.mjs
+  h_10734bb5353887 7-15,18-21,26,34,39-43,45
+claude/skills/klay-learning-ladder/scripts/prose.py
+  h_10734bb5353887 13-24,45-47,97
+claude/skills/klay-learning-ladder/scripts/readaloud.py
+  h_10734bb5353887 1-30
+claude/skills/klay-learning-ladder/scripts/shot.mjs
+  h_10734bb5353887 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ea2473712c1956d5057d2982b540e2ea6ef7eef",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
