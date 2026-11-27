@@ -84,6 +84,10 @@ def blocks(lines, slots):
             start = f' start="{first}"' if first != 1 else ""
             out.append(f"<{tag}{start}>" + "".join(f"<li>{t}</li>" for t in items) + f"</{tag}>")
             i = j
+        elif re.match(r"#{3,4} ", line):
+            level = len(line) - len(line.lstrip("#"))
+            out.append(f"<h{level}>{inline(line[level:].strip())}</h{level}>")
+            i += 1
         elif line.startswith("\\["):
             j = i
             while not lines[j].rstrip().endswith("\\]"):
