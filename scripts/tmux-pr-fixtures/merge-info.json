@@ -1,0 +1,8 @@
+{
+  "data": {
+    "resource": {
+      "reviewDecision": "REVIEW_REQUIRED",
+      "repository": { "viewerDefaultMergeMethod": "SQUASH" }
+    }
+  }
+}
