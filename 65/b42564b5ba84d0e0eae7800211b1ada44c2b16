@@ -1,0 +1,19 @@
+tools/plan-reviewer/test-plan.md
+  s_ad9192dad32b4a::t_d78c104d2e04ec 1-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "65b42564b5ba84d0e0eae7800211b1ada44c2b16",
+  "prompts": {},
+  "sessions": {
+    "s_ad9192dad32b4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f94a18b0-9229-46d7-8c5b-46c7f061a9bf",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
