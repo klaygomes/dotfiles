@@ -21,7 +21,7 @@ AGENTS  := $(addprefix ${CONFIG_PATH}, $(shell find claude/agents -type f))
 SKILLS := klay-meeting-search klay-worktree klay-verify-before-done klay-manage-git-worktrees \
           klay-prove-dont-speculate klay-review-pr shared klay-plan-reviewer klay-task \
           klay-clean-code klay-investigate klay-sprite-gen klay-artifact-style \
-          klay-learning-ladder
+          klay-stakeholder-brief klay-learning-ladder klay-guardrails
 
 CREATE_TARGET_DIR = if [ ! -d "$(@D)" ]; then mkdir -p "$(@D)" && echo "'$(@D)' created."; fi;
 
