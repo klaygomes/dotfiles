@@ -1,0 +1,19 @@
+TASKS.md
+  s_ad9192dad32b4a::t_506ba8e1b7a7d6 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d745fc51b2992c5d6f5737ae0a7477a610bd71ff",
+  "prompts": {},
+  "sessions": {
+    "s_ad9192dad32b4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f94a18b0-9229-46d7-8c5b-46c7f061a9bf",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
