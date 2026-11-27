@@ -14,7 +14,7 @@ setup() {
   export PR_PREVIEW_DEBOUNCE=0
   export PR_MENU_FAVORITES=$BATS_TEST_TMPDIR/favorites
   CACHE=$XDG_CACHE_HOME/tmux-pr-menu
-  unset FZF_QUERY FZF_INPUT_STATE GH_FAIL GH_DELAY GH_SEARCH_FIXTURE PR_MENU_ORGS PR_CACHE_TTL PR_REFRESH_COOLDOWN
+  unset FZF_QUERY FZF_INPUT_STATE GH_FAIL GH_REVIEW_DECISION GH_DELAY GH_SEARCH_FIXTURE PR_MENU_ORGS PR_CACHE_TTL PR_REFRESH_COOLDOWN
   mkdir -p "$PR_STATE/menu"
   printf '0\n' >"$PR_STATE/menu/tab"
   : >"$GH_LOG"
@@ -247,6 +247,33 @@ age_file() {
 @test "menu: approve failure is reported in the footer" {
   GH_FAIL='cannot approve your own pull request' run "$MENU" approve "$PR_URL"
   [ "$output" = "change-footer-label: ✗ cannot approve your own pull request " ]
+}
+
+@test "menu: merge uses the repo's default method, then drops the PR and every list" {
+  mkdir -p "$CACHE/pr/acme_widgets_7" "$CACHE/lists"
+  : >"$CACHE/lists/2"
+  GH_REVIEW_DECISION=APPROVED run "$MENU" merge "$PR_URL"
+  [[ $output == "reload($MENU list)+refresh-preview+execute-silent($MENU prefetch"*"✓ merged widgets#7 (squash)"* ]]
+  grep -qx -- "api -X PUT repos/acme/widgets/pulls/7/merge -f merge_method=squash --jq .message" "$GH_LOG"
+  [ ! -d "$CACHE/pr/acme_widgets_7" ]
+  [ ! -d "$CACHE/lists" ]
+}
+
+@test "menu: merge refuses a PR that is not approved" {
+  run "$MENU" merge "$PR_URL"
+  [ "$output" = "change-footer-label: ✗ widgets#7 is not approved " ]
+  [ "$(gh_calls "api -X")" -eq 0 ]
+}
+
+@test "menu: merge failure is reported in the footer" {
+  GH_FAIL='Pull request is not mergeable' run "$MENU" merge "$PR_URL"
+  [ "$output" = "change-footer-label: ✗ Pull request is not mergeable " ]
+}
+
+@test "menu: merge ignores placeholder rows" {
+  run "$MENU" merge x
+  [ -z "$output" ]
+  [ ! -s "$GH_LOG" ]
 }
 
 @test "menu: preview renders the PR summary and caches it per width" {

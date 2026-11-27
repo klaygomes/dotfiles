@@ -20,7 +20,7 @@ readonly TAB_WEB=(
   'search?q=is%3Apr+author%3A%40me+state%3Aopen+archived%3Afalse+review%3Aapproved+sort%3Aupdated-desc'
 )
 
-screen_footer='⏎/o open  O files  h/l tab  p approve  a author  w GitHub page  r refresh'
+screen_footer='⏎/o open  O files  h/l tab  p approve  m merge  a author  w GitHub page  r refresh'
 screen_binds=(
   "start:reload($PR_RUN list)+execute-silent($PR_RUN prefetch >/dev/null 2>&1 &)"
   "l,right,tab:execute-silent($PR_RUN step 1)+transform($PR_RUN after-step)"
@@ -30,6 +30,7 @@ screen_binds=(
   "w:execute-silent($PR_RUN open-list)"
   "r,ctrl-r:transform($PR_RUN refresh)"
   "p:transform($PR_RUN approve {1})"
+  "m:transform($PR_RUN merge {1})"
   "a:transform($PR_RUN author-mode)"
 )
 screen_fzf_opts=(--no-hscroll)
@@ -337,6 +338,39 @@ cmd_approve() {
     rm -rf -- "$PR_CACHE/lists"
     printf 'reload(%s list)+refresh-preview+execute-silent(%s prefetch >/dev/null 2>&1 &)+change-footer-label: ✓ approved %s ' \
       "$PR_RUN" "$PR_RUN" "$(pr_ref "$url")"
+  else
+    printf 'change-footer-label: ✗ %s ' "${out%%$'\n'*}"
+  fi
+}
+
+# shellcheck disable=SC2016
+readonly MERGE_INFO_QUERY='query($url: URI!) {
+  resource(url: $url) {
+    ... on PullRequest { reviewDecision repository { viewerDefaultMergeMethod } }
+  }
+}'
+
+cmd_merge() {
+  local url=$1 info decision method owner repo number out
+  [[ $url == https://* ]] || return 0
+  if ! info=$(gh api graphql -f url="$url" -f query="$MERGE_INFO_QUERY" \
+    --jq '.data.resource | "\(.reviewDecision) \(.repository.viewerDefaultMergeMethod | ascii_downcase)"' \
+    </dev/null 2>&1); then
+    printf 'change-footer-label: ✗ %s ' "${info%%$'\n'*}"
+    return 0
+  fi
+  read -r decision method <<<"$info"
+  if [[ $decision != APPROVED ]]; then
+    printf 'change-footer-label: ✗ %s is not approved ' "$(pr_ref "$url")"
+    return 0
+  fi
+  IFS=/ read -r _ _ _ owner repo _ number _ <<<"$url"
+  if out=$(gh api -X PUT "repos/$owner/$repo/pulls/$number/merge" -f merge_method="$method" \
+    --jq .message </dev/null 2>&1); then
+    pr_forget "$url"
+    rm -rf -- "$PR_CACHE/lists"
+    printf 'reload(%s list)+refresh-preview+execute-silent(%s prefetch >/dev/null 2>&1 &)+change-footer-label: ✓ merged %s (%s) ' \
+      "$PR_RUN" "$PR_RUN" "$(pr_ref "$url")" "$method"
   else
     printf 'change-footer-label: ✗ %s ' "${out%%$'\n'*}"
   fi

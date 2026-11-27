@@ -60,6 +60,7 @@ stateDiagram-v2
 | O               |                            | push files screen                  |                      |
 | h / l, ← / →    |                            | previous / next tab                |                      |
 | p               |                            | approve (no confirmation)          |                      |
+| m               |                            | merge if approved (no confirm)     |                      |
 | a               |                            | pick an author                     |                      |
 | w               |                            | open the tab's GitHub search page  |                      |
 | r               |                            | refetch the tab and its previews   | refetch the PR       |
@@ -82,6 +83,8 @@ alice
 ```
 
 A team expands to all of its members, child teams included, cached for a day in `~/.cache/tmux-pr-menu/teams/`. GitHub rejects approving your own PRs, so `p` is only useful on Review requested and By author.
+
+`m` merges only when the PR's review decision is `APPROVED`, using the repo's default merge method for you (`viewerDefaultMergeMethod`, so it respects whichever of merge, squash or rebase the repo allows). It calls the REST merge endpoint through `gh api` with stdin closed rather than `gh pr merge`, which runs local git and touches the terminal under fzf. The branch is not deleted. Branch protection, failing checks or conflicts are reported by `gh` in the footer.
 
 ## Adding a screen
 
@@ -163,6 +166,7 @@ flowchart TD
 | `r` on menu    | the current tab's list and the cached previews of every PR in it    |
 | `r` on files   | that PR's title, files, patch and summaries                         |
 | `p` approve    | that PR and every list, then reloads the tab and re-prefetches      |
+| `m` merge      | same as approve                                                     |
 | popup start    | cache files older than a day                                        |
 
 The lock is a kernel `flock`, so a fetch killed mid-flight (fzf cancelling a preview) releases it immediately.

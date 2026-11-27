@@ -22,9 +22,13 @@ case "${1-} ${2-}" in
   'search prs') fixture=${GH_SEARCH_FIXTURE:-search-prs.json} ;;
   'pr view') fixture=pr-view.json ;;
   'pr diff') exec cat -- "$FIXTURES/pr.diff" ;;
-  'pr review') exit 0 ;;
+  'pr review' | 'api -X') exit 0 ;;
   'api graphql')
-    if [[ $* == *organizations* ]]; then
+    if [[ $* == *'resource(url'* ]]; then
+      jq --arg decision "${GH_REVIEW_DECISION:-REVIEW_REQUIRED}" '.data.resource.reviewDecision = $decision' \
+        -- "$FIXTURES/merge-info.json" | jq -r -- "$jq_program"
+      exit
+    elif [[ $* == *organizations* ]]; then
       fixture=orgs.json
     elif [[ $* == *'team(slug'* ]]; then
       fixture=team.json

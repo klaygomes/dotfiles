@@ -1,0 +1,22 @@
+# TASKS
+
+- [x] Read `tmux.conf`, `tmux-switch-session.sh` (`§ s` style)
+- [x] `scripts/tmux-pr-menu.sh`: tabs, lazy load, preview, open
+- [x] Bind `§ g` to the PR menu in `tmux/tmux.conf`
+- [x] `docs/tmux-pr-menu.md`
+- [x] Review: fix dropped first row, unsafe error rows, per-process STATE path
+- [x] Stubbed `gh` test: rows, empty, failure, tab cycle
+- [x] Verify against real GitHub: all 3 tabs return PRs
+- [x] Fix bash 3.2 empty-array `set -u` crash (tabs 2 and 3 showed `gh failed:`)
+- [x] Interactive run in tmux: tab/shift-tab cycle, header highlight, preview follows cursor
+- [x] Try `§ g` in tmux (user confirmed)
+- [x] Navigation redesign: tabs on top with counts, ←/→ switch, preview right, key footer
+- [x] Background prefetch so tab switches are instant; counts update live
+- [x] Repo column sized to longest ref; `--no-hscroll` keeps rows left-aligned when filtering
+- [x] Temp dir cleaned on signal kill (verified via kill-session)
+- [x] Preview rendered as Markdown with glow (summary + body), cached per PR
+- [x] Preview scroll: J/K line, ctrl-d/ctrl-u half page
+- [x] Vim keys: h/l tabs, j/k move, g/G, / filter mode, enter/esc back to normal
+- [x] Esc clears filter before quitting; active filter shown in footer label
+- [ ] Enter / o / O open browser (not driven, would open tabs)
+- [ ] Commit (signed, ticket prefix in message)
