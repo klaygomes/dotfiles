@@ -1,0 +1,19 @@
+scripts/tmux-pr-fixtures/merge-info.json
+  s_7af977858950f8::t_b20462df57e267 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cf8553f7e8fcab65e08382209ca41d7801dd12a3",
+  "prompts": {},
+  "sessions": {
+    "s_7af977858950f8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "11fbcc56-77e0-4e28-8fd4-46637a751b81",
+        "model": "unknown"
+      },
+      "human_author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
