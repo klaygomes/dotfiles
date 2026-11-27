@@ -1,0 +1,16 @@
+Makefile
+  h_10734bb5353887 24
+claude/skills/klay-guardrails/SKILL.md
+  h_10734bb5353887 1-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "244be4404b1574706606e92027fc88035684d44e",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
