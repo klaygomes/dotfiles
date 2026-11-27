@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout suggestion</title>
+<!--
+  Copy this file next to the brief, replace the placeholder content with the real screen,
+  and set the brand tokens below from a screenshot of the current product.
+  Mark only new elements with class "new". Everything else mirrors today's screen.
+-->
+<style>
+  :root {
+    --page: #eef2f6;
+    --card: #ffffff;
+    --ink: #1f2933;
+    --muted: #5f6b7a;
+    --line: #d9e0e6;
+    --btn: #1f2933;
+    --btn-ink: #ffffff;
+    --warn-bg: #fff4e0;
+    --warn-ink: #8a4b00;
+    --warn-line: #f2c98a;
+    --marker: #e39a2d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f3f4; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .board { display: flex; gap: 28px; padding: 28px; width: 1240px; align-items: stretch; }
+  .frame { flex: 1; }
+  .caption { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .page { background: var(--page); border-radius: 10px; padding: 22px 28px 30px; }
+  .logo { font-weight: 800; font-size: 22px; margin-bottom: 18px; }
+  .card { background: var(--card); padding: 22px 24px 18px; border-radius: 4px; }
+  h1 { font-size: 28px; line-height: 1.1; margin: 0 0 12px; }
+  .lead { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .field { border: 1px solid #b9c4c1; border-radius: 4px; padding: 6px 12px 8px; }
+  .field .label { font-size: 10px; color: var(--muted); }
+  .field .value { font-size: 15px; }
+  .list { border: 1px solid var(--ink); border-top: none; border-radius: 0 0 4px 4px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: none; }
+  .row .name { font-size: 15px; font-weight: 600; }
+  .row .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pill { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .notice { margin-top: 10px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 4px solid var(--marker); border-radius: 4px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
+  .notice b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .notice .action { display: inline-block; margin-top: 8px; font-weight: 700; text-decoration: underline; }
+  .actions { display: flex; align-items: center; gap: 28px; margin-top: 16px; }
+  .btn { background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: 14px; padding: 12px 22px; border-radius: 3px; }
+  .new { outline: 2px dashed var(--marker); outline-offset: 4px; border-radius: 4px; }
+  .legend { width: 1240px; padding: 0 28px 24px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-block; width: 18px; border-top: 2px dashed var(--marker); vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="frame">
+    <p class="caption">1. Before choosing</p>
+    <p class="sub">The option shows what it needs up front.</p>
+    <div class="page">
+      <div class="logo">brand.</div>
+      <div class="card">
+        <h1>Choose your delivery slot</h1>
+        <p class="lead">Pick a time that suits you.</p>
+        <div class="field"><div class="label">Delivery slot</div><div class="value">Tomorrow</div></div>
+        <div class="list">
+          <div class="row"><div><div class="name">08:00 to 10:00</div><div class="hint">Open</div></div></div>
+          <div class="row new"><div><div class="name">10:00 to 12:00</div><div class="hint">Popular time</div></div><div class="pill">Almost full</div></div>
+        </div>
+        <div class="actions"><div class="btn">Continue</div><div>Cancel</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="frame">
+    <p class="caption">2. After choosing</p>
+    <p class="sub">A short notice with a one-click alternative.</p>
+    <div class="page">
+      <div class="logo">brand.</div>
+      <div class="card">
+        <h1>Choose your delivery slot</h1>
+        <p class="lead">Pick a time that suits you.</p>
+        <div class="field"><div class="label">Delivery slot</div><div class="value">Tomorrow 10:00 to 12:00</div></div>
+        <div class="notice new">
+          <b>This slot is almost full</b>
+          Finish your order soon to keep it.
+          <span class="action">Pick the next free slot instead</span>
+        </div>
+        <div class="actions"><div class="btn">Continue</div><div>Cancel</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="legend"><span></span>New element. Everything else is today's screen, simplified.</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "title": "Delivery slots that fill up before checkout",
+  "subtitle": "For product, design and stakeholders. March 2026.",
+  "sections": [
+    {
+      "heading": "What",
+      "blocks": [
+        { "type": "paragraph", "text": "Some delivery slots fill up while the customer is still shopping. The basket now says how long each slot is held, using one of these states:" },
+        {
+          "type": "table",
+          "columns": ["State", "What it means", "Tell the customer?"],
+          "widths": [2.5, 5, 1.6],
+          "highlight": [0],
+          "rows": [
+            ["Almost full", "Fewer than three places left in this slot.", "Yes"],
+            ["Held for you", "The slot is kept for 30 minutes after adding it.", "No"],
+            ["Open", "Plenty of places left.", "No"]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Why",
+      "blocks": [
+        {
+          "type": "flow",
+          "highlight": [2],
+          "steps": [["Pick slot", "Start of shopping"], ["Shop", "Often 20 minutes"], ["Slot gone", "Found at checkout"], ["Leave", "Basket abandoned"]]
+        },
+        { "type": "paragraph", "text": "Customers only found out the slot was gone at checkout:" },
+        { "type": "bullets", "items": ["**1 in 8** checkouts failed on a full slot last month.", "**Most** of those customers never came back that day."] }
+      ]
+    },
+    {
+      "heading": "How (suggestion)",
+      "blocks": [
+        { "type": "steps", "items": ["Show an \"Almost full\" tag on the slot while the customer shops.", "Offer the next free slot in one tap when the chosen one fills up.", "Write the texts per market language. Design owns the words."] },
+        {
+          "type": "table",
+          "columns": ["State", "Suggested text (English)"],
+          "widths": [2.5, 6.5],
+          "rows": [["Almost full", "Only a few places left. Finish soon to keep this slot."]]
+        },
+        { "type": "callout", "title": "Questions", "lines": ["Product team."], "tone": "muted" }
+      ]
+    }
+  ]
+}
