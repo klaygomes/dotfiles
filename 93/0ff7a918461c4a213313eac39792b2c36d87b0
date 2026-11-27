@@ -1,0 +1,14 @@
+claude/skills/klay-pick-model/SKILL.md
+  h_10734bb5353887 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "930ff7a918461c4a213313eac39792b2c36d87b0",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
