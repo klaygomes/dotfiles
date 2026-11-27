@@ -13,7 +13,11 @@
       "Bash(task list)",
       "Bash(task list *)",
       "Skill(klay-task)",
-      "Bash(gh api *)"
+      "Bash(gh api *)",
+      "mcp__qred-grafana__get_dashboard_summary",
+      "mcp__qred-grafana__get_dashboard_panel_queries",
+      "mcp__qred-grafana__grafana_api_request",
+      "mcp__chrome-devtools__new_page"
     ]
   },
   "statusLine": {
