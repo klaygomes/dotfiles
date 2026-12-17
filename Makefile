@@ -18,7 +18,7 @@ TASKWARRIOR := $(CONFIG_PATH)task/taskrc
 
 AGENTS  := $(addprefix ${CONFIG_PATH}, $(shell find claude/agents -type f))
 
-SKILLS := klay-meeting-search klay-worktree klay-verify-before-done klay-manage-git-worktrees \
+SKILLS := klay-meeting-search klay-worktree klay-verify-before-done \
           klay-prove-dont-speculate klay-review-pr shared klay-plan-reviewer klay-task \
           klay-clean-code klay-investigate klay-sprite-gen klay-artifact-style \
           klay-stakeholder-brief klay-learning-ladder klay-guardrails

@@ -1,225 +1,118 @@
 ---
 name: klay-worktree
-description: "Set up an isolated git worktree for a new feature, fix, or task in a TypeScript/AWS project. Handles branch naming, .gitignore guard, nvm Node switching, npm/yarn setup, .env and CDK context symlinking, and baseline verification."
-when_to_use: "Automatically invoke this skill when the user says they are starting work on a feature, fix, task, ticket, or story — phrases like 'I want to work on', 'let's start on', 'I'm going to implement', 'starting feature', 'working on ticket', 'new branch for', 'let me fix'. Do not wait for the user to ask explicitly. Skip if the user is already inside a worktree or says to work in the current directory."
-argument-hint: "<feature or fix description, e.g. 'add payment retry logic' or 'fix auth token expiry'>"
-allowed-tools: Bash(git *) Bash(npm *) Bash(yarn *) Bash(npx *) Bash(ln *) Bash(ls *) Bash(grep *) Bash(cat *) Bash(test *) Bash(mkdir *) Bash(node *)
+description: "Create and bootstrap a git worktree for a task (branch from the default branch, nvm, install, env symlinks, type-check), or rebase a branch in a temporary worktree without touching the main checkout."
+when_to_use: "Only when the user asks for a worktree: 'work in a worktree', 'set up a worktree', 'parallel branch', 'rebase in a worktree'. Never on a plain 'fix X' or 'work on Y'. Skip creation when already inside a worktree."
+argument-hint: "<ticket and task, e.g. 'OB-4708 add webid sessions table'>"
+allowed-tools: Bash(git *) Bash(npm *) Bash(yarn *) Bash(npx *) Bash(ln *) Bash(ls *) Bash(test *) EnterWorktree ExitWorktree
 ---
 
 # klay-worktree
 
-Set up an isolated git worktree before starting feature work. Follow every step in order. Do not skip steps.
-
 **Task:** $ARGUMENTS
 
----
+Worktrees live in `<repo-root>/.claude/worktrees/<branch>`.
 
-## Step 1 — Detect existing isolation
+## Create a worktree
 
-```bash
-git rev-parse --git-common-dir
-git rev-parse --git-dir
-```
-
-Compare outputs:
-- If they differ, you are already inside a worktree. Print: "Already in a worktree — no setup needed." Then **stop** and continue with the user's task.
-- If identical, continue to Step 2.
-
-Also run:
-```bash
-git worktree list
-```
-If a worktree for the same branch/task already exists, offer to reuse it instead of creating a new one.
-
----
-
-## Step 2 — Derive branch name and worktree path
-
-From `$ARGUMENTS`, derive:
-
-**Branch slug rules:**
-- Lowercase, hyphens only (replace spaces/slashes/special chars with `-`)
-- Max 50 characters; strip leading/trailing hyphens
-- Preserve ticket IDs if present (e.g. `ACQ-123` → `feat/acq-123-add-retry-logic`)
-- Use `feat/` prefix for features, `fix/` for bug fixes
-
-Examples:
-- "add payment retry logic" → `feat/add-payment-retry-logic`
-- "fix auth token expiry" → `fix/auth-token-expiry`
-- "ACQ-456 refactor email service" → `feat/acq-456-refactor-email-service`
-
-**Worktree path:**
-```bash
-REPO_ROOT=$(git rev-parse --show-toplevel)
-```
-
-Detect which ignore pattern the project already uses:
-```bash
-grep -E "worktrees|\.worktrees" "$REPO_ROOT/.gitignore" 2>/dev/null
-```
-- If `.claude/worktrees` found → use `$REPO_ROOT/.claude/worktrees/<slug>`
-- Otherwise → default to `$REPO_ROOT/.worktrees/<slug>`
-
-Print derived values. Ask for confirmation if `$ARGUMENTS` is ambiguous.
-
----
-
-## Step 3 — Guard: verify worktree parent directory is gitignored
+### 1. Check
 
 ```bash
-git check-ignore -v "<worktree-parent-dir>/"
-```
-
-If not ignored — **stop and tell the user:**
-
-> `<worktree-parent-dir>/` is not in `.gitignore`. Add one of these lines before continuing:
-> - `.worktrees/`  (recommended default)
-> - `.claude/worktrees`  (alternative used in some projects)
->
-> After adding it, re-run this skill.
-
-Do not proceed to Step 4 without gitignore coverage.
-
----
-
-## Step 4 — Create the worktree
-
-Check if the branch already exists:
-```bash
-git branch --list <branch-name>
-git branch -r --list "origin/<branch-name>"
-```
-
-**New branch (most common):**
-```bash
-git worktree add "$REPO_ROOT/<worktree-path>" -b <branch-name>
-```
-
-**Branch exists locally:**
-```bash
-git worktree add "$REPO_ROOT/<worktree-path>" <branch-name>
-```
-
-**Branch exists only on remote:**
-```bash
-git fetch origin <branch-name>
-git worktree add "$REPO_ROOT/<worktree-path>" --track -b <branch-name> origin/<branch-name>
-```
-
-Confirm with:
-```bash
+git rev-parse --git-dir --git-common-dir
 git worktree list
 ```
 
----
+If the two paths differ you are already in a worktree: stop. If a worktree for this branch exists, enter it with `EnterWorktree` (`path`) and skip to step 4.
 
-## Step 5 — Switch Node version and install dependencies
+### 2. Name the branch
 
-**5a — Switch Node version with nvm (if project specifies one):**
+`<TICKET>-<kebab-slug>`, ticket in uppercase and first, 50 characters at most: `OB-4708-add-webid-sessions-table`. Ask for the ticket if none was given. Commit messages take their prefix from it.
 
-Inside the worktree directory, check for a Node version file:
+### 3. Create and enter
+
 ```bash
-test -f .nvmrc && cat .nvmrc || (test -f .node-version && cat .node-version || echo "none")
+ROOT=$(git rev-parse --show-toplevel)
+git check-ignore -q "$ROOT/.claude/worktrees/" || echo ".claude/worktrees/" >> "$ROOT/.git/info/exclude"
+git fetch origin
+BASE=$(git symbolic-ref --short refs/remotes/origin/HEAD)
+git worktree add --no-track "$ROOT/.claude/worktrees/<branch>" -b <branch> "$BASE"
 ```
 
-If a version file exists, source nvm and switch (nvm is a shell function — must be sourced):
+| Branch already exists | Replace the last line with |
+| --- | --- |
+| locally | `git worktree add "$ROOT/.claude/worktrees/<branch>" <branch>` |
+| only on origin | `git worktree add "$ROOT/.claude/worktrees/<branch>" --track -b <branch> origin/<branch>` |
+
+Then call `EnterWorktree` with `path` set to the new directory. Every later command runs there.
+
+### 4. Install
+
+nvm is a shell function and shell state does not persist between calls, so source, switch and install in one command:
+
 ```bash
 export NVM_DIR="${NVM_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/nvm}"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-nvm install   # installs the version if missing
-nvm use       # switches to .nvmrc / .node-version
-node --version
+{ [ -f .nvmrc ] || [ -f .node-version ]; } && nvm install && nvm use
+if [ -f yarn.lock ]; then yarn install --frozen-lockfile; else npm ci; fi
 ```
 
-If no version file is present, stay on the current Node version.
+### 5. Link local files
 
-**5b — Detect package manager and install:**
-```bash
-test -f yarn.lock && echo "yarn" || (test -f package-lock.json && echo "npm" || echo "unknown")
-```
-
-Run inside the worktree directory (after switching Node):
-- `yarn`: `yarn install --frozen-lockfile`
-- `npm`: `npm ci` (fall back to `npm install` if lockfile is missing)
-- Monorepo (has `workspaces` in root `package.json`): install at root level only
-
-**Never copy these — they are regenerated:**
-`node_modules/`, `dist/`, `cdk.out/`, `.aws-sam/`, `*.tsbuildinfo`
-
----
-
-## Step 6 — Symlink environment and context files
-
-Run from inside the worktree. `$REPO_ROOT` is the original checkout root.
+Gitignored files are absent from a new worktree. Link the ones the main checkout has:
 
 ```bash
-# .env (general / SAM)
-test -f "$REPO_ROOT/.env" && ln -sf "$REPO_ROOT/.env" ".env"
-
-# SAM local invocation params
-test -f "$REPO_ROOT/env.json" && ln -sf "$REPO_ROOT/env.json" "env.json"
-test -f "$REPO_ROOT/.env.local.json" && ln -sf "$REPO_ROOT/.env.local.json" ".env.local.json"
-
-# CDK AWS lookups cache — without this, cdk synth hits live AWS on every run
-test -f "$REPO_ROOT/cdk.context.json" && ln -sf "$REPO_ROOT/cdk.context.json" "cdk.context.json"
+MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+for f in .env env.json .env.local.json cdk.context.json; do
+  test -f "$MAIN/$f" && ln -sf "$MAIN/$f" "$f"
+done
 ```
 
-`~/.aws/credentials` is shared globally — no action needed.
+### 6. Baseline
 
-Verify:
-```bash
-ls -la | grep "^l"
-```
+Run the first script that exists in `package.json`: `compile`, `typecheck`, otherwise `npx tsc --noEmit`. If it fails, show the error and ask whether to continue.
 
----
+### 7. Report
 
-## Step 7 — Verify baseline
+Print the path, branch, base, Node version, linked files and baseline result.
 
-Detect the right type-check command (in priority order):
-1. `npm run compile` — if `"compile"` exists in `package.json` scripts
-2. `npm run typecheck` — if `"typecheck"` exists in `package.json` scripts
-3. `npx tsc --noEmit` — always available as fallback
+## Remove a worktree
+
+Call `ExitWorktree` with `action: "keep"` to return to the main checkout, then:
 
 ```bash
-cat package.json | grep -E '"compile"|"typecheck"'
+git worktree remove .claude/worktrees/<branch>
+git branch -d <branch>
 ```
 
-Run from inside the worktree:
+Delete the branch only after the PR is merged. Ask before using `--force` on a worktree with uncommitted changes. `git worktree prune` clears entries whose directory was deleted by hand.
+
+## Rebase a branch in a temporary worktree
+
+Rebases without disturbing the main checkout or a running dev server. Do not install dependencies here.
+
+Git refuses to check out one branch in two worktrees. If the main checkout is on the branch, make sure `git status` is clean (step 4 discards uncommitted changes), then run `git checkout --detach`.
+
 ```bash
-<chosen-command>
+# 1. Temporary worktree
+git worktree add .claude/worktrees/rebase-<branch> <branch>
+cd .claude/worktrees/rebase-<branch>
+
+# 2. Rebase and push. Use a full fetch: `git fetch origin main` leaves origin/main stale.
+git fetch origin
+git rebase origin/<default-branch>
+git push --force-with-lease origin <branch>
+
+# 3. Clean up
+cd <repo-root>
+git worktree remove .claude/worktrees/rebase-<branch>
+
+# 4. Sync the main checkout, which still has the pre-rebase commits
+git checkout <branch>
+git fetch origin <branch>
+git reset --hard origin/<branch>
+
+# 5. Verify: both must print the same commit
+git merge-base HEAD origin/<default-branch>
+git rev-parse origin/<default-branch>
 ```
 
-**If passes:** Confirm and proceed.
-
-**If fails:** Print error, then ask:
-> "Baseline type-check failed. This may be a pre-existing issue. Continue anyway, or investigate first?"
-
-Only continue if the user confirms.
-
----
-
-## Step 8 — Summary and cleanup reminder
-
-Print this at the end of every successful skill run:
-
-```
-Worktree ready.
-
-  Path:    <worktree-path>
-  Branch:  <branch-name>
-  Base:    <base-branch>
-  Node:    <node version used>
-
-Symlinks:  <list what was symlinked, or "none">
-Baseline:  passed ✓  (or: failed — user confirmed)
-
-Open Claude Code with the correct branch/PR context:
-
-  claude <worktree-path>
-
-When you are done with this feature:
-
-  git worktree remove <worktree-path>    # remove the worktree
-  git branch -d <branch-name>            # after PR is merged
-  git worktree prune                     # clean up stale refs
-```
+On conflicts: `git status`, resolve each file, `git add <file>`, `git rebase --continue`, repeat.
