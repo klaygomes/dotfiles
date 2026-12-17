@@ -1,0 +1,16 @@
+Makefile
+  h_10734bb5353887 21
+claude/skills/klay-worktree/SKILL.md
+  h_10734bb5353887 3-6,13,15,17,20,24,26,28,30,33-37,40-43,45,47,49,54-55,58-60,63-66,69,71,73,75,77,79,82-83,86,88,90,92,95-97,99-102,104-106,108-111,113-115,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67c29b6a55e3c64f85fe120843af9e020029dfe4",
+  "prompts": {},
+  "humans": {
+    "h_10734bb5353887": {
+      "author": "Cleiton Loiola <klaygomes@gmail.com>"
+    }
+  }
+}
